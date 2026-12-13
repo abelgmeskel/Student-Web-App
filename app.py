@@ -31,5 +31,14 @@ def add_student():
     return redirect(url_for("home"))
 
 
+@app.route("/delete/<int:student_id>", methods=["POST"])
+def delete_student(student_id):
+    for student in students:
+        if student["id"] == student_id:
+            students.remove(student)
+            break
+    return redirect(url_for("home"))
+
+
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

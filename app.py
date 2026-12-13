@@ -1,12 +1,26 @@
+import json
+import os
+
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-students = [
-    {"id": 1, "name": "Alice Johnson", "major": "Information Systems"},
-    {"id": 2, "name": "Daniel Bekele", "major": "Computer Science"},
-    {"id": 3, "name": "Sara Tesfaye", "major": "Software Engineering"},
-]
+DATA_FILE = "students.json"
+
+
+def load_students():
+    if not os.path.exists(DATA_FILE):
+        return []
+    with open(DATA_FILE, "r") as file:
+        return json.load(file)
+
+
+def save_students():
+    with open(DATA_FILE, "w") as file:
+        json.dump(students, file, indent=4)
+
+
+students = load_students()
 
 
 def get_next_id():
@@ -28,6 +42,7 @@ def add_student():
     major = request.form["major"].strip()
     if name and major:
         students.append({"id": get_next_id(), "name": name, "major": major})
+        save_students()
     return redirect(url_for("home"))
 
 
@@ -36,6 +51,7 @@ def delete_student(student_id):
     for student in students:
         if student["id"] == student_id:
             students.remove(student)
+            save_students()
             break
     return redirect(url_for("home"))
 

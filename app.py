@@ -1,11 +1,17 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
+
+students = [
+    {"id": 1, "name": "Alice Johnson", "major": "Information Systems"},
+    {"id": 2, "name": "Daniel Bekele", "major": "Computer Science"},
+    {"id": 3, "name": "Sara Tesfaye", "major": "Software Engineering"},
+]
 
 
 @app.route("/")
 def home():
-    return "Hello, Student Web App!"
+    return render_template("index.html", students=students)
 
 
 if __name__ == "__main__":

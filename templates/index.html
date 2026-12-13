@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Web App</title>
+</head>
+<body>
+    <h1>Students</h1>
+
+    {% if students %}
+        <ul>
+            {% for student in students %}
+                <li>{{ student["id"] }} - {{ student["name"] }} - {{ student["major"] }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No students yet.</p>
+    {% endif %}
+</body>
+</html>

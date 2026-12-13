@@ -6,6 +6,13 @@
 <body>
     <h1>Students</h1>
 
+    <h2>Add a student</h2>
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="major" placeholder="Major" required>
+        <button type="submit">Add</button>
+    </form>
+
     {% if students %}
         <ul>
             {% for student in students %}

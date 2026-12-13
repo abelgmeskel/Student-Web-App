@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
@@ -9,9 +9,26 @@ students = [
 ]
 
 
+def get_next_id():
+    highest = 0
+    for student in students:
+        if student["id"] > highest:
+            highest = student["id"]
+    return highest + 1
+
+
 @app.route("/")
 def home():
     return render_template("index.html", students=students)
+
+
+@app.route("/add", methods=["POST"])
+def add_student():
+    name = request.form["name"].strip()
+    major = request.form["major"].strip()
+    if name and major:
+        students.append({"id": get_next_id(), "name": name, "major": major})
+    return redirect(url_for("home"))
 
 
 if __name__ == "__main__":

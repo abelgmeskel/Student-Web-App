@@ -1,11 +1,33 @@
 import json
 import os
+import sqlite3
 
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
 DATA_FILE = "students.json"
+
+DB_FILE = "students.db"
+
+
+def init_db():
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            major TEXT NOT NULL
+        )
+        """
+    )
+    connection.commit()
+    connection.close()
+
+
+init_db()
 
 
 def load_students():

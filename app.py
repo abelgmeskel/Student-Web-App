@@ -1,20 +1,21 @@
-import json
-import os
 import sqlite3
 
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-DATA_FILE = "students.json"
-
 DB_FILE = "students.db"
 
 
-def init_db():
+def get_connection():
     connection = sqlite3.connect(DB_FILE)
-    cursor = connection.cursor()
-    cursor.execute(
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def init_db():
+    connection = get_connection()
+    connection.execute(
         """
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,35 +29,6 @@ def init_db():
 
 
 init_db()
-
-
-def load_students():
-    if not os.path.exists(DATA_FILE):
-        return []
-    with open(DATA_FILE, "r") as file:
-        return json.load(file)
-
-
-def save_students():
-    with open(DATA_FILE, "w") as file:
-        json.dump(students, file, indent=4)
-
-
-students = load_students()
-
-
-def get_connection():
-    connection = sqlite3.connect(DB_FILE)
-    connection.row_factory = sqlite3.Row
-    return connection
-
-
-def get_next_id():
-    highest = 0
-    for student in students:
-        if student["id"] > highest:
-            highest = student["id"]
-    return highest + 1
 
 
 @app.route("/")

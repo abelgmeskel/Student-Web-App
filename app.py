@@ -74,8 +74,13 @@ def add_student():
     name = request.form["name"].strip()
     major = request.form["major"].strip()
     if name and major:
-        students.append({"id": get_next_id(), "name": name, "major": major})
-        save_students()
+        connection = get_connection()
+        connection.execute(
+            "INSERT INTO students (name, major) VALUES (?, ?)",
+            (name, major),
+        )
+        connection.commit()
+        connection.close()
     return redirect(url_for("home"))
 
 

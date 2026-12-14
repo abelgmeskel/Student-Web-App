@@ -61,12 +61,19 @@ def get_next_id():
 
 @app.route("/")
 def home():
+    query = request.args.get("q", "").strip()
     connection = get_connection()
-    rows = connection.execute(
-        "SELECT id, name, major FROM students ORDER BY id"
-    ).fetchall()
+    if query:
+        rows = connection.execute(
+            "SELECT id, name, major FROM students WHERE name LIKE ? ORDER BY id",
+            ("%" + query + "%",),
+        ).fetchall()
+    else:
+        rows = connection.execute(
+            "SELECT id, name, major FROM students ORDER BY id"
+        ).fetchall()
     connection.close()
-    return render_template("index.html", students=rows)
+    return render_template("index.html", students=rows, query=query)
 
 
 @app.route("/add", methods=["POST"])

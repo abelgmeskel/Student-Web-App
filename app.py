@@ -45,6 +45,12 @@ def save_students():
 students = load_students()
 
 
+def get_connection():
+    connection = sqlite3.connect(DB_FILE)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
 def get_next_id():
     highest = 0
     for student in students:
@@ -55,7 +61,12 @@ def get_next_id():
 
 @app.route("/")
 def home():
-    return render_template("index.html", students=students)
+    connection = get_connection()
+    rows = connection.execute(
+        "SELECT id, name, major FROM students ORDER BY id"
+    ).fetchall()
+    connection.close()
+    return render_template("index.html", students=rows)
 
 
 @app.route("/add", methods=["POST"])

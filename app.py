@@ -86,11 +86,10 @@ def add_student():
 
 @app.route("/delete/<int:student_id>", methods=["POST"])
 def delete_student(student_id):
-    for student in students:
-        if student["id"] == student_id:
-            students.remove(student)
-            save_students()
-            break
+    connection = get_connection()
+    connection.execute("DELETE FROM students WHERE id = ?", (student_id,))
+    connection.commit()
+    connection.close()
     return redirect(url_for("home"))
 
 
